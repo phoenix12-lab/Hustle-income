@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Bank Account</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .bank-container {
+      max-width: 700px;
+      margin: 50px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 10px;
+      line-height: 1.7;
+    }
+
+    .bank-container h1 {
+      text-align: center;
+      color: #1e90ff;
+      margin-bottom: 20px;
+    }
+
+    .bank-container input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .bank-container button {
+      padding: 12px 20px;
+      background: #1e90ff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .bank-container button:hover {
+      background: #0b63c7;
+    }
+  </style>
+</head>
+<body onload="protectPage(); loadBank()">
+
+<div class="bank-container">
+  <h1>Bank Account</h1>
+
+  <input id="bankName" placeholder="Bank Name">
+  <input id="accountNumber" placeholder="Account Number">
+  <input id="accountName" placeholder="Account Holder Name">
+
+  <button onclick="saveBank()">Save Bank Details</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

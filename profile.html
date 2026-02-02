@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Profile</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .profile-container {
+      max-width: 700px;
+      margin: 50px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 10px;
+      line-height: 1.7;
+    }
+    .profile-container h1 {
+      text-align: center;
+      color: #1e90ff;
+      margin-bottom: 20px;
+    }
+    .profile-container input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+    .profile-container button {
+      padding: 12px 20px;
+      background: #1e90ff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .profile-container button:hover {
+      background: #0b63c7;
+    }
+  </style>
+</head>
+<body onload="protectPage(); loadProfile(); loadBank()">
+
+<div class="profile-container">
+  <h1>Profile</h1>
+
+  <h2>Personal Info</h2>
+  <input id="profileName" placeholder="Full Name">
+  <input id="profileEmail" placeholder="Email">
+
+  <h2>Bank Info</h2>
+  <input id="bankName" placeholder="Bank Name">
+  <input id="accountNumber" placeholder="Account Number">
+  <input id="accountName" placeholder="Account Holder Name">
+
+  <button onclick="saveProfile()">Save Profile</button>
+</div>
+
+<script src="app.js"></script>
+<script>
+  // Save profile + bank
+  function saveProfile() {
+    const profile = {
+      name: document.getElementById("profileName").value,
+      email: document.getElementById("profileEmail").value
+    };
+    localStorage.setItem("userProfile", JSON.stringify(profile));
+
+    // Save bank details too
+    saveBank();
+
+    alert("Profile & Bank details saved!");
+  }
+
+  function loadProfile() {
+    const profile = JSON.parse(localStorage.getItem("userProfile"));
+    if (!profile) return;
+
+    document.getElementById("profileName").value = profile.name;
+    document.getElementById("profileEmail").value = profile.email;
+  }
+</script>
+</body>
+</html>

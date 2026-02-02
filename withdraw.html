@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Withdraw</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .withdraw-container {
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 30px;
+      background: white;
+      border-radius: 10px;
+      line-height: 1.7;
+    }
+    .withdraw-container h1 {
+      text-align: center;
+      color: #1e90ff;
+      margin-bottom: 20px;
+    }
+    .withdraw-container p {
+      margin-bottom: 15px;
+      font-size: 1.1em;
+    }
+    .withdraw-container ul {
+      margin-left: 20px;
+      margin-bottom: 20px;
+    }
+    .withdraw-container button {
+      display: block;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body onload="protectPage()">
+
+<div class="withdraw-container">
+  <h1>Withdraw Earnings</h1>
+
+  <p>Welcome to the withdrawal page. You can withdraw your earnings once your balance reaches <strong>$100</strong>. Make sure your bank account details are saved in the Bank section before requesting a withdrawal.</p>
+
+  <h2>How to Withdraw</h2>
+  <ul>
+    <li>Check your current balance in the Dashboard.</li>
+    <li>Go to the Bank section and ensure your account details are correct.</li>
+    <li>Click the "Request Withdrawal" button below when your balance is at least $100.</li>
+    <li>Your withdrawal request will be processed within 24-48 hours.</li>
+  </ul>
+
+  <button onclick="alert('Withdrawal request submitted! (Demo only)')">Request Withdrawal</button>
+</div>
+
+</body>
+</html>

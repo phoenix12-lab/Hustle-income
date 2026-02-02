@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tasks</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body onload="protectPage(); loadTasks();">
+
+<div class="container">
+  <h2>Daily Tasks</h2>
+  <p>Balance: <strong id="balance">$0.00</strong></p>
+  <div id="taskArea"></div>
+</div>
+
+<script src="app.js"></script>
+
+<script>
+  function loadTasks() {
+    const period = getCurrentPeriod();
+    const taskArea = document.getElementById("taskArea");
+
+    let title = "";
+    if (period === "morning") title = "☀️ Morning Tasks";
+    if (period === "afternoon") title = "🌤 Afternoon Tasks";
+    if (period === "evening") title = "🌙 Evening Tasks";
+
+    let html = `<h3>${title}</h3>`;
+
+    for (let i = 1; i <= 10; i++) {
+      const taskId = `${period}-task-${i}`;
+
+      if (completedTasks.includes(taskId)) {
+        html += `
+          <div class="card" id="${taskId}">
+            <strong>✅ Task completed</strong>
+          </div>
+        `;
+      } else {
+        html += `
+          <div class="card" id="${taskId}">
+            <p>Complete task ${i} (${period})</p>
+            <button onclick="completeTask('${taskId}')">
+              Earn $0.50
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    taskArea.innerHTML = html;
+  }
+</script>
+
+</body>
+</html>
